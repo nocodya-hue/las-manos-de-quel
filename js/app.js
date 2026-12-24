@@ -115,7 +115,7 @@
     }
     putto.style.left = '0'; putto.style.top = '0'; putto.style.right = 'auto';
     colocarPutto(0);
-    addEventListener('resize', () => { trazar(); colocarPutto(stPortada ? stPortada.progress : 0); });
+    gsap.set('.portada__quel', { xPercent: -50, x: 0 }); // centrada en %, para que siga en su sitio al girar el móvil
     const tlP = gsap.timeline({ defaults: { ease: 'none' } });
     tlP.to('.portada__titulo .l1', { xPercent: -14, opacity: .15 }, 0)
       .to('.portada__titulo .l2', { xPercent: 14, opacity: .15 }, 0)
@@ -126,6 +126,8 @@
       trigger: portada, start: 'top top', end: '+=85%', pin: true, scrub: .6, animation: tlP,
       onUpdate: (s) => colocarPutto(Math.min(1, s.progress * 1.05)),
     });
+    // al girar el móvil o cambiar la ventana: se espera a que la portada tenga ya su medida nueva
+    ScrollTrigger.addEventListener('refresh', () => { trazar(); colocarPutto(Math.min(1, stPortada.progress * 1.05)); });
 
     /* chorreones: las gotas se alargan al bajar */
     $$('.chorreo').forEach((c) => {
